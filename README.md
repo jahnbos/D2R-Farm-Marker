@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# D2R Farm Marker
 
-## Getting Started
+A personal, mobile-first **Diablo II: Resurrected** farming session tracker, run timer, and drop log synced across devices with **Supabase** and deployed on **Vercel**.
 
-First, run the development server:
+## Features
+- **Session-based Run Tracking**: Pick Character, Zone (with Terror Zone toggle), and Player Count (`P1`–`P8`), then tap **`+1 Run`** (or press `Space` on desktop) with timestamp-anchored timers.
+- **Screen Wake Lock**: Keep your mobile screen awake while farming.
+- **Built-in D2R Item Search**: Instant autocomplete for all 33 Runes, Sunder Charms, 120+ Uniques (with aliases like `Shako`, `Griffs`, `SoJ`), Sets, Keys/Essences, and Bases — plus quick-tap chips for High Runes (`Pul`–`Zod`).
+- **Screenshot Attachments**: Client-side WebP compression uploaded to a private Supabase Storage bucket (`drop-screenshots`).
+- **History, Drop Log & Analytics**: Review past sessions, filter drops, track High Rune counts, and compare average run times per zone.
+
+## Setup
+
+### 1. Create a Supabase Project
+1. Create a new project at [supabase.com](https://supabase.com).
+2. Open the **SQL Editor** and run [`supabase/schema.sql`](./supabase/schema.sql) to create all tables, indexes, RLS policies, and the private `drop-screenshots` bucket.
+3. In **Authentication → Providers → Email**, disable **Confirm email** (optional, for instant login) and in **Authentication → Settings**, disable **Allow new users to sign up** after creating your personal account.
+4. Create your single user in **Authentication → Users → Add user**.
+
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env.local` and fill in your Supabase project credentials:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Run Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Deploy to Vercel
+Push this repository to GitHub, import it into Vercel, and add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel Project Settings → Environment Variables.
