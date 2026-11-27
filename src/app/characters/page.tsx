@@ -21,6 +21,7 @@ export default function CharactersPage() {
   const [mf, setMf] = useState("");
   const [isHardcore, setIsHardcore] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Inline edit MF/Build
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -64,6 +65,7 @@ export default function CharactersPage() {
     e.preventDefault();
     if (!userId || !name.trim() || !d2Class || saving) return;
     setSaving(true);
+    setFormError(null);
 
     const supabase = createClient();
     const { data, error } = await supabase
@@ -79,7 +81,9 @@ export default function CharactersPage() {
       .select()
       .single();
 
-    if (!error && data) {
+    if (error) {
+      setFormError(error.message);
+    } else if (data) {
       setCharacters((prev) => [data as Character, ...prev]);
       setName("");
       setD2Class("");
@@ -151,6 +155,11 @@ export default function CharactersPage() {
               {isHardcore ? "Hardcore" : "Softcore"}
             </button>
           </div>
+          {formError && (
+            <div className="border border-red-500/40 bg-red-500/10 p-2.5 font-mono text-xs text-red-300">
+              {formError}
+            </div>
+          )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               type="text"
