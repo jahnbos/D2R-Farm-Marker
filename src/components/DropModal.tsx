@@ -64,7 +64,7 @@ export function DropModal({
 
   const suggestions = useMemo(() => {
     if (!itemName.trim()) return [];
-    return searchD2RItems(itemName, 10);
+    return searchD2RItems(itemName, 20);
   }, [itemName]);
 
   function selectPreset(item: D2RItem) {

@@ -71,13 +71,13 @@ export const KEY_ESSENCE_ITEMS: D2RItem[] = [
 ];
 
 export const UNIQUE_ITEMS: D2RItem[] = [
-  // Sunder Charms
-  { name: "Cold Rupture", category: "unique", aliases: ["sunder cold", "cold sunder"] },
-  { name: "Flame Rift", category: "unique", aliases: ["sunder fire", "fire sunder"] },
-  { name: "Crack of the Heavens", category: "unique", aliases: ["sunder light", "lightning sunder"] },
-  { name: "Rotting Fissure", category: "unique", aliases: ["sunder poison", "poison sunder"] },
-  { name: "Bone Break", category: "unique", aliases: ["sunder phys", "physical sunder"] },
-  { name: "Black Cleft", category: "unique", aliases: ["sunder magic", "magic sunder"] },
+  // Sunder Charms (Standard)
+  { name: "Cold Rupture", category: "unique", aliases: ["sunder cold", "cold sunder", "sundered"] },
+  { name: "Flame Rift", category: "unique", aliases: ["sunder fire", "fire sunder", "sundered"] },
+  { name: "Crack of the Heavens", category: "unique", aliases: ["sunder light", "lightning sunder", "sundered"] },
+  { name: "Rotting Fissure", category: "unique", aliases: ["sunder poison", "poison sunder", "sundered"] },
+  { name: "Bone Break", category: "unique", aliases: ["sunder phys", "physical sunder", "sundered"] },
+  { name: "Black Cleft", category: "unique", aliases: ["sunder magic", "magic sunder", "sundered"] },
 
   // Helms
   { name: "Harlequin Crest", category: "unique", aliases: ["shako"] },
@@ -228,13 +228,21 @@ export const UNIQUE_ITEMS: D2RItem[] = [
   { name: "Gheed's Wager", category: "unique", aliases: ["troll belt", "gheeds belt"] },
   { name: "Hellwarden's Will", category: "unique", aliases: ["death mask"] },
 
+  // Reign of the Warlock — Latent Sunder Charms
+  { name: "Latent Cold Rupture", category: "unique", aliases: ["latent sunder", "sundered", "sunder cold", "cold sunder"] },
+  { name: "Latent Flame Rift", category: "unique", aliases: ["latent sunder", "sundered", "sunder fire", "fire sunder"] },
+  { name: "Latent Crack of the Heavens", category: "unique", aliases: ["latent sunder", "sundered", "sunder light", "lightning sunder"] },
+  { name: "Latent Rotting Fissure", category: "unique", aliases: ["latent sunder", "sundered", "sunder poison", "poison sunder"] },
+  { name: "Latent Bone Break", category: "unique", aliases: ["latent sunder", "sundered", "sunder phys", "physical sunder"] },
+  { name: "Latent Black Cleft", category: "unique", aliases: ["latent sunder", "sundered", "sunder magic", "magic sunder"] },
+
   // Reign of the Warlock — Renewed Sunder Charms
-  { name: "Renewed Cold Rupture", category: "unique", aliases: ["renewed sunder", "cold sunder"] },
-  { name: "Renewed Flame Rift", category: "unique", aliases: ["renewed sunder", "fire sunder"] },
-  { name: "Renewed Crack of the Heavens", category: "unique", aliases: ["renewed sunder", "light sunder"] },
-  { name: "Renewed Rotting Fissure", category: "unique", aliases: ["renewed sunder", "poison sunder"] },
-  { name: "Renewed Bone Break", category: "unique", aliases: ["renewed sunder", "phys sunder"] },
-  { name: "Renewed Black Cleft", category: "unique", aliases: ["renewed sunder", "magic sunder"] },
+  { name: "Renewed Cold Rupture", category: "unique", aliases: ["renewed sunder", "sundered", "cold sunder"] },
+  { name: "Renewed Flame Rift", category: "unique", aliases: ["renewed sunder", "sundered", "fire sunder"] },
+  { name: "Renewed Crack of the Heavens", category: "unique", aliases: ["renewed sunder", "sundered", "light sunder"] },
+  { name: "Renewed Rotting Fissure", category: "unique", aliases: ["renewed sunder", "sundered", "poison sunder"] },
+  { name: "Renewed Bone Break", category: "unique", aliases: ["renewed sunder", "sundered", "phys sunder"] },
+  { name: "Renewed Black Cleft", category: "unique", aliases: ["renewed sunder", "sundered", "magic sunder"] },
 ];
 
 export const SET_ITEMS: D2RItem[] = [
