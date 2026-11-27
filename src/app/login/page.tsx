@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Flame, Lock, Mail, AlertCircle } from "lucide-react";
+import { Lock, Mail, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { D2RLogo } from "@/components/D2RLogo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,7 +46,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm border border-[#262626] bg-[#0B0B0B] p-6 shadow-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center bg-[#C7B377] text-black">
-            <Flame className="h-6 w-6 stroke-[2.5]" />
+            <D2RLogo className="h-8 w-8" />
           </div>
           <h1 className="font-mono text-lg font-semibold uppercase tracking-wider text-white">
             D2R FARM MARKER

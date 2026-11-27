@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { D2RLogo } from "@/components/D2RLogo";
 
 const NAV_ITEMS = [
   { href: "/", label: "FARM", icon: Flame, accent: "#C7B377" },
@@ -49,7 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             aria-label="D2R Farm Home"
           >
             <span className="flex h-8 w-8 items-center justify-center bg-[#C7B377] text-black">
-              <Flame className="h-4 w-4 stroke-[2.5]" />
+              <D2RLogo className="h-5 w-5" />
             </span>
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               D2R FARM
@@ -102,7 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#262626] bg-black/95 px-4 py-3 backdrop-blur md:hidden">
           <Link href="/" className="flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center bg-[#C7B377] text-black">
-              <Flame className="h-4 w-4 stroke-[2.5]" />
+              <D2RLogo className="h-4 w-4" />
             </span>
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               D2R FARM

@@ -4,7 +4,14 @@
   "description": "Responsive Diablo II: Resurrected run counter & drop tracker",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B0B0E",
-  "theme_color": "#0B0B0E",
-  "orientation": "portrait"
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }
