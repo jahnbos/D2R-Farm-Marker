@@ -51,9 +51,9 @@ export function FarmWorkspace() {
   // Quick-Create Character State
   const [showQuickChar, setShowQuickChar] = useState(false);
   const [newCharName, setNewCharName] = useState("");
-  const [newCharClass, setNewCharClass] = useState<D2Class>("Sorceress");
-  const [newCharBuild, setNewCharBuild] = useState("Blizzard");
-  const [newCharMf, setNewCharMf] = useState(250);
+  const [newCharClass, setNewCharClass] = useState<D2Class | "">("");
+  const [newCharBuild, setNewCharBuild] = useState("");
+  const [newCharMf, setNewCharMf] = useState("");
 
   // Timer State (timestamp-anchored)
   const [isPaused, setIsPaused] = useState(false);
@@ -261,7 +261,7 @@ export function FarmWorkspace() {
 
   async function handleQuickCreateCharacter(e: React.FormEvent) {
     e.preventDefault();
-    if (!userId || !newCharName.trim()) return;
+    if (!userId || !newCharName.trim() || !newCharClass) return;
     const supabase = createClient();
     const { data, error } = await supabase
       .from("characters")
@@ -270,7 +270,7 @@ export function FarmWorkspace() {
         name: newCharName.trim(),
         d2_class: newCharClass,
         build: newCharBuild.trim(),
-        mf: Math.max(0, newCharMf),
+        mf: Math.max(0, Number(newCharMf) || 0),
       })
       .select()
       .single();
@@ -281,6 +281,9 @@ export function FarmWorkspace() {
       setSelectedCharId(created.id);
       setShowQuickChar(false);
       setNewCharName("");
+      setNewCharClass("");
+      setNewCharBuild("");
+      setNewCharMf("");
     }
   }
 
@@ -518,34 +521,42 @@ export function FarmWorkspace() {
                   placeholder="Character Name"
                   value={newCharName}
                   onChange={(e) => setNewCharName(e.target.value)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
                 />
                 <select
                   value={newCharClass}
                   onChange={(e) => setNewCharClass(e.target.value as D2Class)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                  className={`rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
+                    newCharClass ? "text-[#F3F2EF]" : "text-[#6F6F80]"
+                  }`}
                 >
+                  <option value="" disabled>
+                    Select Class
+                  </option>
                   {D2_CLASSES.map((c) => (
-                    <option key={c.name} value={c.name}>
+                    <option key={c.name} value={c.name} className="text-[#F3F2EF] bg-[#14141A]">
                       {c.name}
                     </option>
                   ))}
                 </select>
                 <input
                   type="text"
-                  placeholder="Build (e.g. Blizzard)"
+                  placeholder={`Build (e.g. ${
+                    D2_CLASSES.find((c) => c.name === newCharClass)
+                      ?.popularBuilds[0] ?? "Blizzard"
+                  })`}
                   value={newCharBuild}
                   onChange={(e) => setNewCharBuild(e.target.value)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
                 />
                 <input
                   type="number"
                   min={0}
                   max={2000}
-                  placeholder="MF %"
+                  placeholder="Magic Find (%)"
                   value={newCharMf}
-                  onChange={(e) => setNewCharMf(Number(e.target.value) || 0)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                  onChange={(e) => setNewCharMf(e.target.value)}
+                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
                 />
               </div>
               <button

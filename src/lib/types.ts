@@ -17,7 +17,8 @@ export type D2Class =
   | "Druid"
   | "Necromancer"
   | "Paladin"
-  | "Sorceress";
+  | "Sorceress"
+  | "Warlock";
 
 export interface Character {
   id: string;

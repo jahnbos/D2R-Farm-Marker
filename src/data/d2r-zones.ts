@@ -36,6 +36,11 @@ export const D2_CLASSES: { name: D2Class; color: string; popularBuilds: string[]
     color: "#FB923C",
     popularBuilds: ["Tornado / Hurricane (Windy)", "Fury Wolf", "Fire Druid", "Summoner"],
   },
+  {
+    name: "Warlock",
+    color: "#C084FC",
+    popularBuilds: ["Demonology", "Eldritch", "Chaos"],
+  },
 ];
 
 export interface ZonePreset {

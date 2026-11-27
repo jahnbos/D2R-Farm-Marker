@@ -16,9 +16,9 @@ export default function CharactersPage() {
 
   // Create form
   const [name, setName] = useState("");
-  const [d2Class, setD2Class] = useState<D2Class>("Sorceress");
-  const [build, setBuild] = useState("Blizzard");
-  const [mf, setMf] = useState(250);
+  const [d2Class, setD2Class] = useState<D2Class | "">("");
+  const [build, setBuild] = useState("");
+  const [mf, setMf] = useState("");
   const [saving, setSaving] = useState(false);
 
   // Inline edit MF/Build
@@ -61,7 +61,7 @@ export default function CharactersPage() {
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
-    if (!userId || !name.trim() || saving) return;
+    if (!userId || !name.trim() || !d2Class || saving) return;
     setSaving(true);
 
     const supabase = createClient();
@@ -72,7 +72,7 @@ export default function CharactersPage() {
         name: name.trim(),
         d2_class: d2Class,
         build: build.trim(),
-        mf: Math.max(0, mf),
+        mf: Math.max(0, Number(mf) || 0),
       })
       .select()
       .single();
@@ -80,6 +80,9 @@ export default function CharactersPage() {
     if (!error && data) {
       setCharacters((prev) => [data as Character, ...prev]);
       setName("");
+      setD2Class("");
+      setBuild("");
+      setMf("");
     }
     setSaving(false);
   }
@@ -142,24 +145,28 @@ export default function CharactersPage() {
               className="rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
             />
             <select
+              required
               value={d2Class}
-              onChange={(e) => {
-                const next = e.target.value as D2Class;
-                setD2Class(next);
-                const preset = D2_CLASSES.find((c) => c.name === next);
-                if (preset) setBuild(preset.popularBuilds[0]);
-              }}
-              className="rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+              onChange={(e) => setD2Class(e.target.value as D2Class)}
+              className={`rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
+                d2Class ? "text-[#F3F2EF]" : "text-[#6F6F80]"
+              }`}
             >
+              <option value="" disabled>
+                Select Class
+              </option>
               {D2_CLASSES.map((c) => (
-                <option key={c.name} value={c.name}>
+                <option key={c.name} value={c.name} className="text-[#F3F2EF] bg-[#1C1C24]">
                   {c.name}
                 </option>
               ))}
             </select>
             <input
               type="text"
-              placeholder="Build (e.g. Nova)"
+              placeholder={`Build (e.g. ${
+                D2_CLASSES.find((c) => c.name === d2Class)?.popularBuilds[0] ??
+                "Blizzard"
+              })`}
               value={build}
               onChange={(e) => setBuild(e.target.value)}
               className="rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
@@ -169,10 +176,10 @@ export default function CharactersPage() {
                 type="number"
                 min={0}
                 max={2000}
-                placeholder="MF %"
+                placeholder="Magic Find (%)"
                 value={mf}
-                onChange={(e) => setMf(Number(e.target.value) || 0)}
-                className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                onChange={(e) => setMf(e.target.value)}
+                className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
               />
               <button
                 type="submit"

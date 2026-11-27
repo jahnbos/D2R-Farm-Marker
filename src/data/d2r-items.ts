@@ -56,6 +56,18 @@ export const KEY_ESSENCE_ITEMS: D2RItem[] = [
   { name: "Mephisto's Brain", category: "key_essence", aliases: ["organ"] },
   { name: "Diablo's Horn", category: "key_essence", aliases: ["organ"] },
   { name: "Baal's Eye", category: "key_essence", aliases: ["organ"] },
+
+  // Reign of the Warlock — Worldstone Shards & Colossal Ancient Statues
+  { name: "Western Worldstone Shard", category: "key_essence", aliases: ["worldstone shard", "act 1 shard", "wss"] },
+  { name: "Eastern Worldstone Shard", category: "key_essence", aliases: ["worldstone shard", "act 2 shard", "wss"] },
+  { name: "Southern Worldstone Shard", category: "key_essence", aliases: ["worldstone shard", "act 3 shard", "wss"] },
+  { name: "Deep Worldstone Shard", category: "key_essence", aliases: ["worldstone shard", "act 4 shard", "wss"] },
+  { name: "Northern Worldstone Shard", category: "key_essence", aliases: ["worldstone shard", "act 5 shard", "wss"] },
+  { name: "Talic's Anguish", category: "key_essence", aliases: ["colossal statue", "ancient statue"] },
+  { name: "Korlic's Pain", category: "key_essence", aliases: ["colossal statue", "ancient statue"] },
+  { name: "Madawc's Ire", category: "key_essence", aliases: ["colossal statue", "ancient statue"] },
+  { name: "Bul-Kathos' Nightmare", category: "key_essence", aliases: ["colossal statue", "ancient statue"] },
+  { name: "Worusk's End", category: "key_essence", aliases: ["colossal statue", "ancient statue"] },
 ];
 
 export const UNIQUE_ITEMS: D2RItem[] = [
@@ -199,6 +211,30 @@ export const UNIQUE_ITEMS: D2RItem[] = [
   { name: "Annihilus", category: "unique", aliases: ["anni"] },
   { name: "Hellfire Torch", category: "unique", aliases: ["torch"] },
   { name: "Rainbow Facet", category: "unique", aliases: ["facet", "rbf", "5/5"] },
+
+  // Reign of the Warlock — Unique Grimoires
+  { name: "Ars Al'Diabolos", category: "unique", aliases: ["blasphemous grimoire", "warlock grimoire"] },
+  { name: "Ars Tor'Baalos", category: "unique", aliases: ["blasphemous compendium", "warlock grimoire"] },
+  { name: "Ars Dul'Mephistos", category: "unique", aliases: ["occult tome", "warlock grimoire"] },
+  { name: "Measured Wrath", category: "unique", aliases: ["burnt text", "warlock grimoire"] },
+
+  // Reign of the Warlock — Other Uniques
+  { name: "Dreadfang", category: "unique", aliases: ["legend sword"] },
+  { name: "Bloodpact Shard", category: "unique", aliases: ["mithril point"] },
+  { name: "Wraithstep", category: "unique", aliases: ["mirrored boots"] },
+  { name: "Sling", category: "unique", aliases: ["warlock ring"] },
+  { name: "Opalvein", category: "unique", aliases: ["warlock ring"] },
+  { name: "Entropy Locket", category: "unique", aliases: ["warlock amulet"] },
+  { name: "Gheed's Wager", category: "unique", aliases: ["troll belt", "gheeds belt"] },
+  { name: "Hellwarden's Will", category: "unique", aliases: ["death mask"] },
+
+  // Reign of the Warlock — Renewed Sunder Charms
+  { name: "Renewed Cold Rupture", category: "unique", aliases: ["renewed sunder", "cold sunder"] },
+  { name: "Renewed Flame Rift", category: "unique", aliases: ["renewed sunder", "fire sunder"] },
+  { name: "Renewed Crack of the Heavens", category: "unique", aliases: ["renewed sunder", "light sunder"] },
+  { name: "Renewed Rotting Fissure", category: "unique", aliases: ["renewed sunder", "poison sunder"] },
+  { name: "Renewed Bone Break", category: "unique", aliases: ["renewed sunder", "phys sunder"] },
+  { name: "Renewed Black Cleft", category: "unique", aliases: ["renewed sunder", "magic sunder"] },
 ];
 
 export const SET_ITEMS: D2RItem[] = [
@@ -229,6 +265,16 @@ export const SET_ITEMS: D2RItem[] = [
   { name: "Naj's Puzzler", category: "set", aliases: ["naj staff", "tele staff"] },
   { name: "Angelic Wings", category: "set", aliases: ["angelic ammy"] },
   { name: "Angelic Halo", category: "set", aliases: ["angelic ring"] },
+
+  // Reign of the Warlock — Bane's Garments & Horazon's Splendor
+  { name: "Bane's Oathmaker", category: "set", aliases: ["bane kris", "banes garments"] },
+  { name: "Bane's Wraithskin", category: "set", aliases: ["bane armor", "banes garments"] },
+  { name: "Bane's Authority", category: "set", aliases: ["bane belt", "banes garments"] },
+  { name: "Horazon's Countenance", category: "set", aliases: ["horazon helm", "horazons splendor"] },
+  { name: "Horazon's Dominion", category: "set", aliases: ["horazon armor", "horazons splendor"] },
+  { name: "Horazon's Hold", category: "set", aliases: ["horazon gloves", "horazons splendor"] },
+  { name: "Horazon's Legacy", category: "set", aliases: ["horazon boots", "horazons splendor"] },
+  { name: "Horazon's Secrets", category: "set", aliases: ["horazon grimoire", "occult codex", "horazons splendor"] },
 ];
 
 export const BASE_AND_CHARM_ITEMS: D2RItem[] = [
@@ -255,6 +301,31 @@ export const BASE_AND_CHARM_ITEMS: D2RItem[] = [
   { name: "Large Charm", category: "charm", aliases: ["lc"] },
   { name: "Rare Jewel", category: "jewel", aliases: ["fhr jewel"] },
   { name: "Magic Jewel (15 IAS / 40 ED)", category: "jewel", aliases: ["15/40", "ias jewel"] },
+
+  // Reign of the Warlock — Colossal Ancient Jewels
+  { name: "Defender's Bile", category: "jewel", aliases: ["colossal jewel", "poison jewel"] },
+  { name: "Guardian's Thunder", category: "jewel", aliases: ["colossal jewel", "lightning jewel"] },
+  { name: "Protector's Frost", category: "jewel", aliases: ["colossal jewel", "cold jewel"] },
+  { name: "Defender's Fire", category: "jewel", aliases: ["colossal jewel", "fire jewel"] },
+  { name: "Protector's Stone", category: "jewel", aliases: ["colossal jewel", "physical jewel"] },
+  { name: "Guardian's Light", category: "jewel", aliases: ["colossal jewel", "magic jewel"] },
+
+  // Reign of the Warlock — Grimoire Bases (Warlock Offhands)
+  { name: "Grimoire", category: "base", aliases: ["warlock base"] },
+  { name: "Compendium", category: "base", aliases: ["warlock base"] },
+  { name: "Tome", category: "base", aliases: ["warlock base"] },
+  { name: "Codex", category: "base", aliases: ["warlock base"] },
+  { name: "Old Book", category: "base", aliases: ["warlock base"] },
+  { name: "Possessed Grimoire", category: "base", aliases: ["warlock base"] },
+  { name: "Possessed Compendium", category: "base", aliases: ["warlock base"] },
+  { name: "Dark Tome", category: "base", aliases: ["warlock base"] },
+  { name: "Dark Codex", category: "base", aliases: ["warlock base"] },
+  { name: "Burnt Text", category: "base", aliases: ["warlock base"] },
+  { name: "Blasphemous Grimoire", category: "base", aliases: ["warlock base", "elite grimoire"] },
+  { name: "Blasphemous Compendium", category: "base", aliases: ["warlock base", "elite grimoire"] },
+  { name: "Occult Tome", category: "base", aliases: ["warlock base", "elite grimoire"] },
+  { name: "Occult Codex", category: "base", aliases: ["warlock base", "elite grimoire"] },
+  { name: "Forgotten Volume", category: "base", aliases: ["warlock base", "elite grimoire"] },
 ];
 
 export const ALL_D2R_ITEMS: D2RItem[] = [
