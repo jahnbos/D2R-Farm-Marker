@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Search, Loader2, Trash2, Sparkles } from "lucide-react";
+import { Search, Loader2, Trash2, Sparkles, Skull } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   CATEGORY_META,
+  DIFFICULTY_META,
   type DropCategory,
   type FarmingSession,
   type ItemDrop,
@@ -15,7 +16,10 @@ import {
 import { formatDateTime } from "@/lib/format";
 
 interface DropWithSession extends ItemDrop {
-  session?: Pick<FarmingSession, "zone" | "character_name" | "mf" | "player_count">;
+  session?: Pick<
+    FarmingSession,
+    "zone" | "character_name" | "mf" | "player_count" | "difficulty" | "is_hardcore"
+  >;
 }
 
 export default function DropsPage() {
@@ -26,6 +30,7 @@ export default function DropsPage() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<DropCategory | "all">("all");
   const [hrOnly, setHrOnly] = useState(false);
+  const [hcOnly, setHcOnly] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -42,14 +47,17 @@ export default function DropsPage() {
           .limit(300),
         supabase
           .from("sessions")
-          .select("id, zone, character_name, mf, player_count"),
+          .select("id, zone, character_name, mf, player_count, difficulty, is_hardcore"),
       ]);
 
       if (cancelled) return;
 
       const sessionMap = new Map<
         string,
-        Pick<FarmingSession, "zone" | "character_name" | "mf" | "player_count">
+        Pick<
+          FarmingSession,
+          "zone" | "character_name" | "mf" | "player_count" | "difficulty" | "is_hardcore"
+        >
       >();
       for (const s of sessionRows || []) {
         sessionMap.set(s.id, s);
@@ -100,6 +108,7 @@ export default function DropsPage() {
 
   const filtered = drops.filter((d) => {
     if (hrOnly && !d.is_high_rune) return false;
+    if (hcOnly && !d.session?.is_hardcore) return false;
     if (categoryFilter !== "all" && d.category !== categoryFilter) return false;
     if (search.trim()) {
       const q = search.trim().toLowerCase();
@@ -160,6 +169,19 @@ export default function DropsPage() {
             <Sparkles className="h-3.5 w-3.5" />
             High Runes
           </button>
+
+          <button
+            type="button"
+            onClick={() => setHcOnly((v) => !v)}
+            className={`inline-flex items-center gap-1.5 border px-3 py-2 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
+              hcOnly
+                ? "border-red-500/70 bg-red-500/15 text-red-400"
+                : "border-[#262626] bg-[#0B0B0B] text-[#A1A1AA] hover:text-white"
+            }`}
+          >
+            <Skull className="h-3.5 w-3.5" />
+            HC
+          </button>
         </div>
 
         {loading ? (
@@ -211,12 +233,21 @@ export default function DropsPage() {
                       <p className="mt-1 text-xs text-[#D4D4D8]">{d.note}</p>
                     )}
 
-                    <div className="mt-1 flex flex-wrap gap-x-2 font-mono text-[11px] text-[#71717A]">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-[#71717A]">
                       {d.session && (
-                        <span>
-                          {d.session.zone} • {d.session.character_name} (
-                          {d.session.mf}% MF, P{d.session.player_count})
-                        </span>
+                        <>
+                          <span>
+                            {d.session.zone} [
+                            {DIFFICULTY_META[d.session.difficulty || "hell"].shortLabel}
+                            ] • {d.session.character_name} ({d.session.mf}% MF, P
+                            {d.session.player_count})
+                          </span>
+                          {d.session.is_hardcore && (
+                            <span className="border border-red-500/50 bg-red-500/15 px-1 py-0.2 text-[10px] font-semibold text-red-400">
+                              HC
+                            </span>
+                          )}
+                        </>
                       )}
                       <span>• {formatDateTime(d.dropped_at)}</span>
                     </div>

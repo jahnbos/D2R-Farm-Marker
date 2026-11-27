@@ -14,6 +14,7 @@ export default function StatsPage() {
   const [loading, setLoading] = useState(configured);
   const [sessions, setSessions] = useState<FarmingSession[]>([]);
   const [drops, setDrops] = useState<ItemDrop[]>([]);
+  const [modeFilter, setModeFilter] = useState<"all" | "sc" | "hc">("all");
 
   useEffect(() => {
     if (!configured) return;
@@ -40,19 +41,27 @@ export default function StatsPage() {
   }, [configured]);
 
   const summary = useMemo(() => {
-    const totalRuns = sessions.reduce((acc, s) => acc + s.run_count, 0);
-    const totalDurationMs = sessions.reduce(
+    const filteredSessions = sessions.filter((s) => {
+      if (modeFilter === "hc") return Boolean(s.is_hardcore);
+      if (modeFilter === "sc") return !s.is_hardcore;
+      return true;
+    });
+    const sessionIds = new Set(filteredSessions.map((s) => s.id));
+    const filteredDrops = drops.filter((d) => sessionIds.has(d.session_id));
+
+    const totalRuns = filteredSessions.reduce((acc, s) => acc + s.run_count, 0);
+    const totalDurationMs = filteredSessions.reduce(
       (acc, s) => acc + Number(s.total_duration_ms || 0),
       0
     );
     const avgRunMs = totalRuns > 0 ? totalDurationMs / totalRuns : 0;
-    const highRunes = drops.filter((d) => d.is_high_rune).length;
+    const highRunes = filteredDrops.filter((d) => d.is_high_rune).length;
 
     const runeCounts: Record<string, number> = {};
     for (const r of QUICK_TAP_RUNES) {
       runeCounts[r.name] = 0;
     }
-    for (const d of drops) {
+    for (const d of filteredDrops) {
       if (d.category === "rune" && d.item_name in runeCounts) {
         runeCounts[d.item_name] += 1;
       }
@@ -64,14 +73,14 @@ export default function StatsPage() {
     >();
 
     const dropsPerSession = new Map<string, number>();
-    for (const d of drops) {
+    for (const d of filteredDrops) {
       dropsPerSession.set(
         d.session_id,
         (dropsPerSession.get(d.session_id) || 0) + 1
       );
     }
 
-    for (const s of sessions) {
+    for (const s of filteredSessions) {
       const existing = zoneMap.get(s.zone) || {
         zone: s.zone,
         sessions: 0,
@@ -94,20 +103,38 @@ export default function StatsPage() {
       totalRuns,
       totalDurationMs,
       avgRunMs,
-      totalDrops: drops.length,
+      totalDrops: filteredDrops.length,
       highRunes,
       runeCounts,
       zoneBreakdown,
     };
-  }, [sessions, drops]);
+  }, [sessions, drops, modeFilter]);
 
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-4xl font-semibold tracking-tight text-white">
             Farming Analytics
           </h1>
+          <div className="flex border border-[#262626] bg-[#0B0B0B]">
+            {(["all", "sc", "hc"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setModeFilter(m)}
+                className={`px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer ${
+                  modeFilter === m
+                    ? m === "hc"
+                      ? "bg-red-500/20 text-red-400"
+                      : "bg-[#C7B377]/20 text-[#C7B377]"
+                    : "text-[#A1A1AA] hover:text-white"
+                }`}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
         </div>
 
         {loading ? (

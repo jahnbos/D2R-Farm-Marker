@@ -11,6 +11,7 @@ create table if not exists public.characters (
   d2_class text not null,
   build text not null default '',
   mf integer not null default 0 check (mf >= 0 and mf <= 2000),
+  is_hardcore boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -23,6 +24,8 @@ create table if not exists public.sessions (
   character_name text not null,
   character_class text not null,
   mf integer not null default 0,
+  is_hardcore boolean not null default false,
+  difficulty text not null default 'hell' check (difficulty in ('normal', 'nightmare', 'hell')),
   zone text not null,
   is_terror_zone boolean not null default false,
   player_count integer not null default 1 check (player_count between 1 and 8),
@@ -169,3 +172,14 @@ create policy "drop_screenshots_delete_own" on storage.objects
     bucket_id = 'drop-screenshots'
     and auth.uid()::text = (storage.foldername(name))[1]
   );
+
+-- Safe migrations for existing databases (idempotent)
+alter table public.characters
+  add column if not exists is_hardcore boolean not null default false;
+
+alter table public.sessions
+  add column if not exists is_hardcore boolean not null default false;
+
+alter table public.sessions
+  add column if not exists difficulty text not null default 'hell'
+  check (difficulty in ('normal', 'nightmare', 'hell'));

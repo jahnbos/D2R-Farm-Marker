@@ -20,6 +20,35 @@ export type D2Class =
   | "Sorceress"
   | "Warlock";
 
+export type Difficulty = "normal" | "nightmare" | "hell";
+
+export const DIFFICULTY_META: Record<
+  Difficulty,
+  { label: string; shortLabel: string; color: string; bg: string; border: string }
+> = {
+  normal: {
+    label: "Normal",
+    shortLabel: "NORM",
+    color: "#A1A1AA",
+    bg: "rgba(161, 161, 170, 0.12)",
+    border: "rgba(161, 161, 170, 0.35)",
+  },
+  nightmare: {
+    label: "Nightmare",
+    shortLabel: "NM",
+    color: "#60A5FA",
+    bg: "rgba(96, 165, 250, 0.14)",
+    border: "rgba(96, 165, 250, 0.45)",
+  },
+  hell: {
+    label: "Hell",
+    shortLabel: "HELL",
+    color: "#F87171",
+    bg: "rgba(248, 113, 113, 0.14)",
+    border: "rgba(248, 113, 113, 0.45)",
+  },
+};
+
 export interface Character {
   id: string;
   user_id: string;
@@ -27,6 +56,7 @@ export interface Character {
   d2_class: D2Class;
   build: string;
   mf: number;
+  is_hardcore: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -38,6 +68,8 @@ export interface FarmingSession {
   character_name: string;
   character_class: string;
   mf: number;
+  is_hardcore: boolean;
+  difficulty: Difficulty;
   zone: string;
   is_terror_zone: boolean;
   player_count: number;

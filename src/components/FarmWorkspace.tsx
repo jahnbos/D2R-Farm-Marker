@@ -16,13 +16,16 @@ import {
   Image as ImageIcon,
   UserPlus,
   Loader2,
+  Skull,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
   CATEGORY_META,
+  DIFFICULTY_META,
   type Character,
   type D2Class,
+  type Difficulty,
   type FarmingSession,
   type ItemDrop,
 } from "@/lib/types";
@@ -44,6 +47,7 @@ export function FarmWorkspace() {
   const [selectedCharId, setSelectedCharId] = useState<string>("");
   const [zone, setZone] = useState<string>("");
   const [customZone, setCustomZone] = useState<string>("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("hell");
   const [isTerrorZone, setIsTerrorZone] = useState(false);
   const [playerCount, setPlayerCount] = useState<number>(1);
   const [startingSession, setStartingSession] = useState(false);
@@ -54,6 +58,7 @@ export function FarmWorkspace() {
   const [newCharClass, setNewCharClass] = useState<D2Class | "">("");
   const [newCharBuild, setNewCharBuild] = useState("");
   const [newCharMf, setNewCharMf] = useState("");
+  const [newCharHardcore, setNewCharHardcore] = useState(false);
 
   // Timer State (timestamp-anchored)
   const [isPaused, setIsPaused] = useState(false);
@@ -270,6 +275,7 @@ export function FarmWorkspace() {
         d2_class: newCharClass,
         build: newCharBuild.trim(),
         mf: Math.max(0, Number(newCharMf) || 0),
+        is_hardcore: newCharHardcore,
       })
       .select()
       .single();
@@ -283,6 +289,7 @@ export function FarmWorkspace() {
       setNewCharClass("");
       setNewCharBuild("");
       setNewCharMf("");
+      setNewCharHardcore(false);
     }
   }
 
@@ -305,6 +312,8 @@ export function FarmWorkspace() {
         character_name: char?.name ?? "Unnamed Hero",
         character_class: char?.d2_class ?? "Sorceress",
         mf: char?.mf ?? 0,
+        is_hardcore: char?.is_hardcore ?? false,
+        difficulty,
         zone: finalZone,
         is_terror_zone: isTerrorZone,
         player_count: playerCount,
@@ -471,8 +480,15 @@ export function FarmWorkspace() {
                       }`}
                     >
                       <div>
-                        <div className="text-sm font-semibold text-white">
-                          {char.name}
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-sm font-semibold text-white">
+                            {char.name}
+                          </span>
+                          {char.is_hardcore && (
+                            <span className="border border-red-500/50 bg-red-500/15 px-1 py-0.2 font-mono text-[10px] font-semibold uppercase text-red-400">
+                              HC
+                            </span>
+                          )}
                         </div>
                         <div className="font-mono text-xs text-[#A1A1AA]">
                           {char.d2_class}
@@ -508,8 +524,22 @@ export function FarmWorkspace() {
           {/* Inline Quick Create Character */}
           {showQuickChar && (
             <div className="space-y-3 border border-[#C7B377]/40 bg-[#141414] p-4">
-              <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
-                New Character
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
+                  New Character
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setNewCharHardcore((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
+                    newCharHardcore
+                      ? "border-red-500/70 bg-red-500/15 text-red-400"
+                      : "border-[#262626] bg-[#0B0B0B] text-[#71717A] hover:text-[#A1A1AA]"
+                  }`}
+                >
+                  <Skull className="h-3.5 w-3.5" />
+                  {newCharHardcore ? "Hardcore" : "Softcore"}
+                </button>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <input
@@ -607,45 +637,74 @@ export function FarmWorkspace() {
             )}
           </div>
 
-          {/* Terror Zone & Player Count */}
-          <div className="grid gap-4 sm:grid-cols-2">
+          {/* Difficulty, Terror Zone & Player Count */}
+          <div className="space-y-4">
             <div>
               <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
-                Terror Zone
+                Difficulty
               </label>
-              <button
-                type="button"
-                onClick={() => setIsTerrorZone((v) => !v)}
-                className={`flex w-full items-center justify-center gap-2 border py-2.5 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
-                  isTerrorZone
-                    ? "border-purple-500/70 bg-purple-500/15 text-purple-300"
-                    : "border-[#262626] bg-[#141414] text-[#A1A1AA]"
-                }`}
-              >
-                <Flame className="h-4 w-4" />
-                {isTerrorZone ? "Terrorized (Active)" : "Standard Zone"}
-              </button>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(["normal", "nightmare", "hell"] as Difficulty[]).map((diff) => {
+                  const meta = DIFFICULTY_META[diff];
+                  const active = difficulty === diff;
+                  return (
+                    <button
+                      key={diff}
+                      type="button"
+                      onClick={() => setDifficulty(diff)}
+                      style={{
+                        color: active ? meta.color : "#A1A1AA",
+                        backgroundColor: active ? meta.bg : "#141414",
+                        borderColor: active ? meta.border : "#262626",
+                      }}
+                      className="border py-2 font-mono text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                    >
+                      {meta.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div>
-              <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
-                Player Count
-              </label>
-              <div className="grid grid-cols-4 gap-1.5">
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    onClick={() => setPlayerCount(p)}
-                    className={`border py-1.5 font-mono text-xs font-semibold tabular-nums cursor-pointer ${
-                      playerCount === p
-                        ? "border-[#C7B377] bg-[#C7B377]/15 text-[#C7B377]"
-                        : "border-[#262626] bg-[#141414] text-[#A1A1AA] hover:text-white"
-                    }`}
-                  >
-                    P{p}
-                  </button>
-                ))}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
+                  Terror Zone
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setIsTerrorZone((v) => !v)}
+                  className={`flex w-full items-center justify-center gap-2 border py-2.5 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
+                    isTerrorZone
+                      ? "border-purple-500/70 bg-purple-500/15 text-purple-300"
+                      : "border-[#262626] bg-[#141414] text-[#A1A1AA]"
+                  }`}
+                >
+                  <Flame className="h-4 w-4" />
+                  {isTerrorZone ? "Terrorized (Active)" : "Standard Zone"}
+                </button>
+              </div>
+
+              <div>
+                <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
+                  Player Count
+                </label>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setPlayerCount(p)}
+                      className={`border py-1.5 font-mono text-xs font-semibold tabular-nums cursor-pointer ${
+                        playerCount === p
+                          ? "border-[#C7B377] bg-[#C7B377]/15 text-[#C7B377]"
+                          : "border-[#262626] bg-[#141414] text-[#A1A1AA] hover:text-white"
+                      }`}
+                    >
+                      P{p}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -677,6 +736,22 @@ export function FarmWorkspace() {
             <h1 className="text-xl font-semibold tracking-tight text-white">
               {activeSession.zone}
             </h1>
+            {(() => {
+              const diffMeta =
+                DIFFICULTY_META[activeSession.difficulty || "hell"];
+              return (
+                <span
+                  style={{
+                    color: diffMeta.color,
+                    backgroundColor: diffMeta.bg,
+                    borderColor: diffMeta.border,
+                  }}
+                  className="border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase"
+                >
+                  {diffMeta.shortLabel}
+                </span>
+              );
+            })()}
             {activeSession.is_terror_zone && (
               <span className="border border-purple-500/45 bg-purple-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-purple-300">
                 TZ
@@ -685,6 +760,11 @@ export function FarmWorkspace() {
             <span className="border border-[#C7B377]/45 bg-[#C7B377]/10 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#C7B377]">
               P{activeSession.player_count}
             </span>
+            {activeSession.is_hardcore && (
+              <span className="border border-red-500/50 bg-red-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-red-400">
+                HC
+              </span>
+            )}
           </div>
           <div className="mt-1 font-mono text-xs text-[#A1A1AA]">
             {activeSession.character_name} ({activeSession.character_class}) •{" "}

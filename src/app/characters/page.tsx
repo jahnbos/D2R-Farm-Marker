@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, Trash2, Edit2, Check, X, Loader2 } from "lucide-react";
+import { Plus, Trash2, Edit2, Check, X, Loader2, Skull } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -19,6 +19,7 @@ export default function CharactersPage() {
   const [d2Class, setD2Class] = useState<D2Class | "">("");
   const [build, setBuild] = useState("");
   const [mf, setMf] = useState("");
+  const [isHardcore, setIsHardcore] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // Inline edit MF/Build
@@ -73,6 +74,7 @@ export default function CharactersPage() {
         d2_class: d2Class,
         build: build.trim(),
         mf: Math.max(0, Number(mf) || 0),
+        is_hardcore: isHardcore,
       })
       .select()
       .single();
@@ -83,6 +85,7 @@ export default function CharactersPage() {
       setD2Class("");
       setBuild("");
       setMf("");
+      setIsHardcore(false);
     }
     setSaving(false);
   }
@@ -131,8 +134,22 @@ export default function CharactersPage() {
           onSubmit={handleCreate}
           className="border border-[#262626] bg-[#0B0B0B] p-4 space-y-3"
         >
-          <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
-            Add Character
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
+              Add Character
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsHardcore((v) => !v)}
+              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer ${
+                isHardcore
+                  ? "border-red-500/70 bg-red-500/15 text-red-400"
+                  : "border-[#262626] bg-[#141414] text-[#71717A] hover:text-[#A1A1AA]"
+              }`}
+            >
+              <Skull className="h-3.5 w-3.5" />
+              {isHardcore ? "Hardcore" : "Softcore"}
+            </button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
@@ -213,8 +230,15 @@ export default function CharactersPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-base font-semibold text-white">
-                        {c.name}
+                      <div className="flex items-center gap-2">
+                        <span className="text-base font-semibold text-white">
+                          {c.name}
+                        </span>
+                        {c.is_hardcore && (
+                          <span className="border border-red-500/50 bg-red-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-red-400">
+                            HC
+                          </span>
+                        )}
                       </div>
                       <div
                         className="font-mono text-xs font-medium uppercase tracking-wider"
