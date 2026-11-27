@@ -42,7 +42,7 @@ export function FarmWorkspace() {
 
   // Start Session Form State
   const [selectedCharId, setSelectedCharId] = useState<string>("");
-  const [zone, setZone] = useState<string>("Chaos Sanctuary / Diablo");
+  const [zone, setZone] = useState<string>("");
   const [customZone, setCustomZone] = useState<string>("");
   const [isTerrorZone, setIsTerrorZone] = useState(false);
   const [playerCount, setPlayerCount] = useState<number>(1);
@@ -213,7 +213,6 @@ export function FarmWorkspace() {
     const nextRunNumber = activeSession.run_count + 1;
     const nextTotalMs = baseSessionMs + currentRunDuration;
 
-    // Optimistic update
     setActiveSession({
       ...activeSession,
       run_count: nextRunNumber,
@@ -420,7 +419,7 @@ export function FarmWorkspace() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24 text-[#8E8E9E]">
+      <div className="flex items-center justify-center py-24 text-[#A1A1AA]">
         <Loader2 className="h-6 w-6 animate-spin text-[#C7B377]" />
       </div>
     );
@@ -431,28 +430,25 @@ export function FarmWorkspace() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-[#F3F2EF]">
+          <h1 className="text-4xl font-semibold tracking-tight text-white">
             Start Farming Session
           </h1>
-          <p className="mt-1 text-sm text-[#8E8E9E]">
-            Pick your character, zone, and player count to begin tracking runs.
-          </p>
         </div>
 
         <form
           onSubmit={handleStartSession}
-          className="space-y-5 rounded-2xl border border-[#2A2A35] bg-[#14141A] p-5"
+          className="space-y-5 border border-[#262626] bg-[#0B0B0B] p-5"
         >
           {/* Character Selection */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <label className="text-xs font-medium uppercase tracking-wider text-[#A1A1B3]">
+              <label className="font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
                 Character
               </label>
               <button
                 type="button"
                 onClick={() => setShowQuickChar((v) => !v)}
-                className="flex items-center gap-1 text-xs font-medium text-[#C7B377] hover:underline cursor-pointer"
+                className="flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-wider text-[#C7B377] hover:underline cursor-pointer"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 {showQuickChar ? "Close" : "Quick Create"}
@@ -468,22 +464,22 @@ export function FarmWorkspace() {
                       key={char.id}
                       type="button"
                       onClick={() => setSelectedCharId(char.id)}
-                      className={`flex items-center justify-between rounded-xl border p-3 text-left transition cursor-pointer ${
+                      className={`flex items-center justify-between border p-3 text-left cursor-pointer ${
                         selected
-                          ? "border-[#C7B377] bg-[#C7B377]/10"
-                          : "border-[#2A2A35] bg-[#1C1C24] hover:border-[#3d3d4d]"
+                          ? "border-[#C7B377] bg-[#C7B377]/12"
+                          : "border-[#262626] bg-[#141414] hover:border-[#3d3d4d]"
                       }`}
                     >
                       <div>
-                        <div className="text-sm font-semibold text-[#F3F2EF]">
+                        <div className="text-sm font-semibold text-white">
                           {char.name}
                         </div>
-                        <div className="text-xs text-[#8E8E9E]">
+                        <div className="font-mono text-xs text-[#A1A1AA]">
                           {char.d2_class}
                           {char.build ? ` • ${char.build}` : ""}
                         </div>
                       </div>
-                      <span className="rounded-md bg-[#0B0B0E] px-2 py-0.5 text-xs font-medium tabular-nums text-[#C7B377]">
+                      <span className="border border-[#262626] bg-black px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-[#C7B377]">
                         {char.mf}% MF
                       </span>
                     </button>
@@ -491,7 +487,7 @@ export function FarmWorkspace() {
                 })}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#2A2A35] bg-[#1C1C24]/50 p-4 text-center text-xs text-[#8E8E9E]">
+              <div className="border border-dashed border-[#262626] bg-[#141414]/60 p-4 text-center font-mono text-xs text-[#A1A1AA]">
                 No characters yet. Use{" "}
                 <button
                   type="button"
@@ -511,8 +507,8 @@ export function FarmWorkspace() {
 
           {/* Inline Quick Create Character */}
           {showQuickChar && (
-            <div className="space-y-3 rounded-xl border border-[#C7B377]/30 bg-[#1C1C24] p-4">
-              <div className="text-xs font-semibold text-[#C7B377]">
+            <div className="space-y-3 border border-[#C7B377]/40 bg-[#141414] p-4">
+              <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
                 New Character
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -521,20 +517,20 @@ export function FarmWorkspace() {
                   placeholder="Character Name"
                   value={newCharName}
                   onChange={(e) => setNewCharName(e.target.value)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+                  className="border border-[#262626] bg-[#0B0B0B] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
                 />
                 <select
                   value={newCharClass}
                   onChange={(e) => setNewCharClass(e.target.value as D2Class)}
-                  className={`rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
-                    newCharClass ? "text-[#F3F2EF]" : "text-[#6F6F80]"
+                  className={`border border-[#262626] bg-[#0B0B0B] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
+                    newCharClass ? "text-[#F3F2EF]" : "text-[#71717A]"
                   }`}
                 >
                   <option value="" disabled>
                     Select Class
                   </option>
                   {D2_CLASSES.map((c) => (
-                    <option key={c.name} value={c.name} className="text-[#F3F2EF] bg-[#14141A]">
+                    <option key={c.name} value={c.name} className="bg-[#0B0B0B] text-[#F3F2EF]">
                       {c.name}
                     </option>
                   ))}
@@ -547,7 +543,7 @@ export function FarmWorkspace() {
                   })`}
                   value={newCharBuild}
                   onChange={(e) => setNewCharBuild(e.target.value)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+                  className="border border-[#262626] bg-[#0B0B0B] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
                 />
                 <input
                   type="number"
@@ -556,13 +552,13 @@ export function FarmWorkspace() {
                   placeholder="Magic Find (%)"
                   value={newCharMf}
                   onChange={(e) => setNewCharMf(e.target.value)}
-                  className="rounded-lg border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+                  className="border border-[#262626] bg-[#0B0B0B] px-3 py-2 font-mono text-sm tabular-nums text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleQuickCreateCharacter}
-                className="rounded-lg bg-[#C7B377] px-4 py-1.5 text-xs font-semibold text-[#0B0B0E] cursor-pointer"
+                className="rounded-[6px] bg-[#C7B377] px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-black cursor-pointer"
               >
                 Save Character
               </button>
@@ -571,20 +567,32 @@ export function FarmWorkspace() {
 
           {/* Zone Selection */}
           <div>
-            <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#A1A1B3]">
+            <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
               Farming Zone
             </label>
             <select
+              required
               value={zone}
               onChange={(e) => setZone(e.target.value)}
-              className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2.5 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+              className={`w-full border border-[#262626] bg-[#141414] px-3 py-2.5 text-sm focus:border-[#C7B377] focus:outline-none ${
+                zone ? "text-[#F3F2EF]" : "text-[#71717A]"
+              }`}
             >
+              <option value="" disabled>
+                Select zone
+              </option>
               {D2R_ZONES.map((z) => (
-                <option key={z.name} value={z.name}>
+                <option
+                  key={z.name}
+                  value={z.name}
+                  className="bg-[#141414] text-[#F3F2EF]"
+                >
                   [{z.act}] {z.name}
                 </option>
               ))}
-              <option value="__custom__">Custom Zone...</option>
+              <option value="__custom__" className="bg-[#141414] text-[#F3F2EF]">
+                Custom Zone...
+              </option>
             </select>
 
             {zone === "__custom__" && (
@@ -594,7 +602,7 @@ export function FarmWorkspace() {
                 placeholder="Enter custom zone name..."
                 value={customZone}
                 onChange={(e) => setCustomZone(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2.5 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                className="mt-2 w-full border border-[#262626] bg-[#141414] px-3 py-2.5 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
               />
             )}
           </div>
@@ -602,16 +610,16 @@ export function FarmWorkspace() {
           {/* Terror Zone & Player Count */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#A1A1B3]">
+              <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
                 Terror Zone
               </label>
               <button
                 type="button"
                 onClick={() => setIsTerrorZone((v) => !v)}
-                className={`flex w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-medium transition cursor-pointer ${
+                className={`flex w-full items-center justify-center gap-2 border py-2.5 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
                   isTerrorZone
-                    ? "border-purple-500/60 bg-purple-500/15 text-purple-300"
-                    : "border-[#2A2A35] bg-[#1C1C24] text-[#A1A1B3]"
+                    ? "border-purple-500/70 bg-purple-500/15 text-purple-300"
+                    : "border-[#262626] bg-[#141414] text-[#A1A1AA]"
                 }`}
               >
                 <Flame className="h-4 w-4" />
@@ -620,19 +628,19 @@ export function FarmWorkspace() {
             </div>
 
             <div>
-              <label className="mb-2 block text-xs font-medium uppercase tracking-wider text-[#A1A1B3]">
+              <label className="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
                 Player Count
               </label>
               <div className="grid grid-cols-4 gap-1.5">
-                {[1, 3, 5, 7, 2, 4, 6, 8].slice(0, 8).sort((a, b) => a - b).map((p) => (
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setPlayerCount(p)}
-                    className={`rounded-lg border py-1.5 text-xs font-semibold tabular-nums transition cursor-pointer ${
+                    className={`border py-1.5 font-mono text-xs font-semibold tabular-nums cursor-pointer ${
                       playerCount === p
                         ? "border-[#C7B377] bg-[#C7B377]/15 text-[#C7B377]"
-                        : "border-[#2A2A35] bg-[#1C1C24] text-[#8E8E9E] hover:text-[#F3F2EF]"
+                        : "border-[#262626] bg-[#141414] text-[#A1A1AA] hover:text-white"
                     }`}
                   >
                     P{p}
@@ -645,9 +653,9 @@ export function FarmWorkspace() {
           <button
             type="submit"
             disabled={startingSession || !configured}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C7B377] py-3.5 text-base font-semibold text-[#0B0B0E] transition hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-[6px] bg-[#C7B377] py-3.5 font-mono text-sm font-semibold uppercase tracking-wider text-black hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
           >
-            <Play className="h-5 w-5 fill-current" />
+            <Play className="h-4 w-4 fill-current" />
             {startingSession ? "Starting..." : "Start Farming"}
           </button>
         </form>
@@ -663,22 +671,22 @@ export function FarmWorkspace() {
   return (
     <div className="space-y-5">
       {/* Session Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[#262626] bg-[#0B0B0B] p-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-lg font-semibold text-[#F3F2EF]">
+            <h1 className="text-xl font-semibold tracking-tight text-white">
               {activeSession.zone}
             </h1>
             {activeSession.is_terror_zone && (
-              <span className="rounded-md border border-purple-500/40 bg-purple-500/15 px-2 py-0.5 text-[11px] font-semibold text-purple-300">
+              <span className="border border-purple-500/45 bg-purple-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-purple-300">
                 TZ
               </span>
             )}
-            <span className="rounded-md border border-[#C7B377]/40 bg-[#C7B377]/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#C7B377]">
+            <span className="border border-[#C7B377]/45 bg-[#C7B377]/10 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#C7B377]">
               P{activeSession.player_count}
             </span>
           </div>
-          <div className="mt-1 text-xs text-[#8E8E9E]">
+          <div className="mt-1 font-mono text-xs text-[#A1A1AA]">
             {activeSession.character_name} ({activeSession.character_class}) •{" "}
             <span className="text-[#C7B377] tabular-nums">
               {activeSession.mf}% MF
@@ -690,10 +698,10 @@ export function FarmWorkspace() {
           type="button"
           onClick={toggleWakeLock}
           title="Keep mobile screen awake"
-          className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+          className={`flex items-center gap-1.5 border px-3 py-1.5 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
             wakeLockActive
-              ? "border-[#C7B377]/50 bg-[#C7B377]/15 text-[#C7B377]"
-              : "border-[#2A2A35] bg-[#1C1C24] text-[#8E8E9E] hover:text-[#F3F2EF]"
+              ? "border-[#C7B377]/60 bg-[#C7B377]/15 text-[#C7B377]"
+              : "border-[#262626] bg-[#141414] text-[#A1A1AA] hover:text-white"
           }`}
         >
           {wakeLockActive ? (
@@ -707,38 +715,38 @@ export function FarmWorkspace() {
 
       {/* Live Counters */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9E]">
+        <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
             Runs
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-[#C7B377]">
+          <div className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#C7B377]">
             {activeSession.run_count}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9E]">
+        <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
             Current Run
           </div>
-          <div className="mt-1 text-3xl font-bold tabular-nums text-[#F3F2EF]">
+          <div className="mt-1 font-mono text-3xl font-bold tabular-nums text-white">
             {formatDuration(runElapsedMs)}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9E]">
+        <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
             Avg / Run
           </div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-[#F3F2EF]">
+          <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-white">
             {avgRunMs > 0 ? formatRunTime(avgRunMs) : "—"}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9E]">
+        <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
             Session Time
           </div>
-          <div className="mt-1 text-2xl font-semibold tabular-nums text-[#F3F2EF]">
+          <div className="mt-1 font-mono text-2xl font-semibold tabular-nums text-white">
             {formatDuration(liveTotalMs)}
           </div>
         </div>
@@ -750,13 +758,13 @@ export function FarmWorkspace() {
           type="button"
           onClick={handleCompleteRun}
           disabled={busyAction}
-          className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[#C7B377] py-6 text-xl font-bold text-[#0B0B0E] shadow-lg transition active:scale-[0.99] hover:bg-[#d5c38b] disabled:opacity-60 cursor-pointer"
+          className="flex w-full items-center justify-center gap-3 rounded-[6px] bg-[#C7B377] py-6 font-mono text-xl font-bold uppercase tracking-wider text-black shadow-lg active:scale-[0.99] hover:bg-[#d5c38b] disabled:opacity-60 cursor-pointer"
         >
           <Plus className="h-7 w-7 stroke-[2.5]" />
           +1 Run
         </button>
-        <p className="hidden text-center text-[11px] text-[#6F6F80] sm:block">
-          Tip: Press <kbd className="rounded bg-[#1C1C24] px-1.5 py-0.5 text-[#A1A1B3]">Space</kbd> to log next run
+        <p className="hidden text-center font-mono text-[11px] uppercase tracking-wider text-[#71717A] sm:block">
+          Tip: Press <kbd className="border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[#A1A1AA]">Space</kbd> to log next run
         </p>
 
         {/* Secondary Controls */}
@@ -764,7 +772,7 @@ export function FarmWorkspace() {
           <button
             type="button"
             onClick={() => setDropModalOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#FFA500]/45 bg-[#FFA500]/15 py-3 text-sm font-semibold text-[#FFA500] hover:bg-[#FFA500]/25 cursor-pointer"
+            className="flex items-center justify-center gap-2 border border-[#FFA500]/50 bg-[#FFA500]/15 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFA500] hover:bg-[#FFA500]/25 cursor-pointer"
           >
             <Gem className="h-4 w-4" />
             Log Drop
@@ -773,10 +781,10 @@ export function FarmWorkspace() {
           <button
             type="button"
             onClick={handleTogglePause}
-            className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-medium cursor-pointer ${
+            className={`flex items-center justify-center gap-2 border py-3 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
               isPaused
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                : "border-[#2A2A35] bg-[#14141A] text-[#A1A1B3] hover:text-white"
+                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300"
+                : "border-[#262626] bg-[#0B0B0B] text-[#A1A1AA] hover:text-white"
             }`}
           >
             {isPaused ? (
@@ -796,7 +804,7 @@ export function FarmWorkspace() {
             type="button"
             onClick={handleUndoRun}
             disabled={activeSession.run_count <= 0 || busyAction}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#2A2A35] bg-[#14141A] py-3 text-sm font-medium text-[#A1A1B3] hover:text-white disabled:opacity-40 cursor-pointer"
+            className="flex items-center justify-center gap-2 border border-[#262626] bg-[#0B0B0B] py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA] hover:text-white disabled:opacity-40 cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Undo -1
@@ -805,7 +813,7 @@ export function FarmWorkspace() {
           <button
             type="button"
             onClick={() => setConfirmEndOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-red-500/35 bg-red-500/10 py-3 text-sm font-medium text-red-300 hover:bg-red-500/20 cursor-pointer"
+            className="flex items-center justify-center gap-2 border border-red-500/40 bg-red-500/10 py-3 font-mono text-xs font-medium uppercase tracking-wider text-red-300 hover:bg-red-500/20 cursor-pointer"
           >
             <Square className="h-4 w-4" />
             End Session
@@ -814,15 +822,15 @@ export function FarmWorkspace() {
       </div>
 
       {/* Session Drops List */}
-      <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
+      <div className="border border-[#262626] bg-[#0B0B0B] p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#F3F2EF]">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]">
             Session Drops ({sessionDrops.length})
           </h2>
         </div>
 
         {sessionDrops.length === 0 ? (
-          <p className="py-6 text-center text-xs text-[#6F6F80]">
+          <p className="py-6 text-center font-mono text-xs uppercase tracking-wider text-[#71717A]">
             No drops logged in this session yet. Tap &ldquo;Log Drop&rdquo; when something good falls!
           </p>
         ) : (
@@ -833,7 +841,7 @@ export function FarmWorkspace() {
               return (
                 <div
                   key={drop.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#2A2A35] bg-[#1C1C24] p-3"
+                  className="flex items-center justify-between gap-3 border border-[#262626] bg-[#141414] p-3"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -844,16 +852,16 @@ export function FarmWorkspace() {
                         {drop.item_name}
                       </span>
                       {drop.is_ethereal && (
-                        <span className="rounded bg-[#8AB4F8]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#8AB4F8]">
+                        <span className="bg-[#8AB4F8]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#8AB4F8]">
                           Eth
                         </span>
                       )}
-                      <span className="rounded bg-[#0B0B0E] px-1.5 py-0.5 text-[11px] tabular-nums text-[#8E8E9E]">
+                      <span className="border border-[#262626] bg-black px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[#A1A1AA]">
                         Run #{drop.run_number}
                       </span>
                     </div>
                     {drop.note && (
-                      <p className="mt-1 text-xs text-[#A1A1B3]">{drop.note}</p>
+                      <p className="mt-1 text-xs text-[#D4D4D8]">{drop.note}</p>
                     )}
                   </div>
 
@@ -864,7 +872,7 @@ export function FarmWorkspace() {
                         onClick={() =>
                           setLightbox({ src: thumbUrl, title: drop.item_name })
                         }
-                        className="h-10 w-10 overflow-hidden rounded-lg border border-[#2A2A35] bg-black cursor-pointer"
+                        className="h-10 w-10 overflow-hidden border border-[#262626] bg-black cursor-pointer"
                         title="View screenshot"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -876,13 +884,13 @@ export function FarmWorkspace() {
                       </button>
                     )}
                     {drop.image_path && !thumbUrl && (
-                      <ImageIcon className="h-4 w-4 text-[#6F6F80]" />
+                      <ImageIcon className="h-4 w-4 text-[#71717A]" />
                     )}
                     <button
                       type="button"
                       onClick={() => handleDeleteDrop(drop)}
                       aria-label="Delete drop"
-                      className="rounded-lg p-1.5 text-[#6F6F80] hover:bg-[#262632] hover:text-red-400 cursor-pointer"
+                      className="p-1.5 text-[#71717A] hover:bg-[#1F1F1F] hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -915,19 +923,19 @@ export function FarmWorkspace() {
           onClick={() => setConfirmEndOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-[#2A2A35] bg-[#14141A] p-5"
+            className="w-full max-w-sm border border-[#262626] bg-[#0B0B0B] p-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-semibold text-[#F3F2EF]">
+            <h3 className="font-mono text-sm font-semibold uppercase tracking-wider text-white">
               End Farming Session?
             </h3>
-            <p className="mt-2 text-xs text-[#8E8E9E]">
+            <p className="mt-2 text-xs text-[#A1A1AA]">
               You logged{" "}
-              <span className="font-semibold text-[#C7B377]">
+              <span className="font-mono font-semibold text-[#C7B377]">
                 {activeSession.run_count} runs
               </span>{" "}
               and{" "}
-              <span className="font-semibold text-[#FFA500]">
+              <span className="font-mono font-semibold text-[#FFA500]">
                 {sessionDrops.length} drops
               </span>{" "}
               in {activeSession.zone}.
@@ -936,7 +944,7 @@ export function FarmWorkspace() {
               <button
                 type="button"
                 onClick={() => setConfirmEndOpen(false)}
-                className="flex-1 rounded-xl border border-[#2A2A35] bg-[#1C1C24] py-2 text-sm text-[#A1A1B3] cursor-pointer"
+                className="flex-1 border border-[#262626] bg-[#141414] py-2 font-mono text-xs uppercase tracking-wider text-[#A1A1AA] cursor-pointer"
               >
                 Keep Farming
               </button>
@@ -944,7 +952,7 @@ export function FarmWorkspace() {
                 type="button"
                 onClick={handleEndSession}
                 disabled={busyAction}
-                className="flex-1 rounded-xl bg-red-500/80 py-2 text-sm font-semibold text-white hover:bg-red-500 cursor-pointer"
+                className="flex-1 rounded-[6px] bg-red-500/85 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:bg-red-500 cursor-pointer"
               >
                 End Session
               </button>

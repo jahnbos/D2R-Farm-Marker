@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0E",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -29,7 +29,7 @@ export default function RootLayout({
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#0B0B0E] font-sans text-[#F3F2EF] antialiased"
+        className="min-h-screen bg-black font-sans text-[#F3F2EF] antialiased"
       >
         {children}
       </body>

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #0b0b0e;
-  --bg-card: #14141a;
-  --bg-elevated: #1c1c24;
-  --border-subtle: #2a2a35;
+  --bg-base: #000000;
+  --bg-card: #0b0b0b;
+  --bg-elevated: #141414;
+  --border-subtle: #262626;
   --d2r-gold: #c7b377;
   --d2r-rune: #ffa500;
   --d2r-set: #00c400;
@@ -15,7 +15,7 @@
 
 html,
 body {
-  background-color: #0b0b0e;
+  background-color: #000000;
   color: #f3f2ef;
   -webkit-tap-highlight-color: transparent;
 }
@@ -24,17 +24,41 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem 1rem;
+  padding-right: 2.25rem !important;
+}
+
+.plasticity-nav-cell {
+  border: 1px solid #262626;
+  background-color: #000000;
+  color: #a1a1aa;
+  transition: none;
+}
+
+.plasticity-nav-cell:hover,
+.plasticity-nav-cell[data-active="true"] {
+  border-color: var(--nav-accent);
+  color: var(--nav-accent);
+  background-color: color-mix(in srgb, var(--nav-accent) 18%, #000000);
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b0e;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a35;
+  background: #262626;
   border-radius: 9999px;
 }
 

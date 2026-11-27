@@ -115,22 +115,21 @@ export default function DropsPage() {
     <AppShell>
       <div className="space-y-5">
         <div>
-          <h1 className="text-2xl font-semibold text-[#F3F2EF]">Drop Log</h1>
-          <p className="mt-1 text-sm text-[#8E8E9E]">
-            Searchable archive of every notable drop and screenshot.
-          </p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white">
+            Drop Log
+          </h1>
         </div>
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2.5">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F6F80]" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
             <input
               type="text"
               placeholder="Search item, note, or zone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-xl border border-[#2A2A35] bg-[#14141A] py-2 pl-9 pr-3 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+              className="w-full border border-[#262626] bg-[#0B0B0B] py-2 pl-9 pr-3 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
             />
           </div>
 
@@ -139,7 +138,7 @@ export default function DropsPage() {
             onChange={(e) =>
               setCategoryFilter(e.target.value as DropCategory | "all")
             }
-            className="rounded-xl border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+            className="border border-[#262626] bg-[#0B0B0B] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
           >
             <option value="all">All Categories</option>
             {(Object.keys(CATEGORY_META) as DropCategory[]).map((cat) => (
@@ -152,13 +151,13 @@ export default function DropsPage() {
           <button
             type="button"
             onClick={() => setHrOnly((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 border px-3 py-2 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
               hrOnly
-                ? "border-[#FFA500]/60 bg-[#FFA500]/15 text-[#FFA500]"
-                : "border-[#2A2A35] bg-[#14141A] text-[#A1A1B3]"
+                ? "border-[#FFA500]/70 bg-[#FFA500]/15 text-[#FFA500]"
+                : "border-[#262626] bg-[#0B0B0B] text-[#A1A1AA] hover:text-white"
             }`}
           >
-            <Sparkles className="h-4 w-4" />
+            <Sparkles className="h-3.5 w-3.5" />
             High Runes
           </button>
         </div>
@@ -168,7 +167,7 @@ export default function DropsPage() {
             <Loader2 className="h-6 w-6 animate-spin text-[#C7B377]" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-8 text-center text-sm text-[#8E8E9E]">
+          <div className="border border-[#262626] bg-[#0B0B0B] p-8 text-center font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
             No drops match your filters.
           </div>
         ) : (
@@ -179,7 +178,7 @@ export default function DropsPage() {
               return (
                 <div
                   key={d.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#2A2A35] bg-[#14141A] p-3.5"
+                  className="flex items-center justify-between gap-3 border border-[#262626] bg-[#0B0B0B] p-3.5"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -190,7 +189,7 @@ export default function DropsPage() {
                         {d.item_name}
                       </span>
                       <span
-                        className="rounded px-1.5 py-0.5 text-[10px] font-medium"
+                        className="px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-tight"
                         style={{
                           color: meta.color,
                           backgroundColor: meta.bg,
@@ -199,20 +198,20 @@ export default function DropsPage() {
                         {meta.shortLabel}
                       </span>
                       {d.is_ethereal && (
-                        <span className="rounded bg-[#8AB4F8]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#8AB4F8]">
+                        <span className="bg-[#8AB4F8]/15 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase text-[#8AB4F8]">
                           Eth
                         </span>
                       )}
-                      <span className="text-[11px] tabular-nums text-[#8E8E9E]">
+                      <span className="font-mono text-[11px] tabular-nums text-[#A1A1AA]">
                         Run #{d.run_number}
                       </span>
                     </div>
 
                     {d.note && (
-                      <p className="mt-1 text-xs text-[#C4C4D4]">{d.note}</p>
+                      <p className="mt-1 text-xs text-[#D4D4D8]">{d.note}</p>
                     )}
 
-                    <div className="mt-1 flex flex-wrap gap-x-2 text-[11px] text-[#6F6F80]">
+                    <div className="mt-1 flex flex-wrap gap-x-2 font-mono text-[11px] text-[#71717A]">
                       {d.session && (
                         <span>
                           {d.session.zone} • {d.session.character_name} (
@@ -230,7 +229,7 @@ export default function DropsPage() {
                         onClick={() =>
                           setLightbox({ src: thumb, title: d.item_name })
                         }
-                        className="h-12 w-12 overflow-hidden rounded-xl border border-[#2A2A35] bg-black cursor-pointer"
+                        className="h-12 w-12 overflow-hidden border border-[#262626] bg-black cursor-pointer"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -244,7 +243,7 @@ export default function DropsPage() {
                       type="button"
                       onClick={() => handleDelete(d)}
                       aria-label="Delete drop"
-                      className="rounded-lg p-1.5 text-[#6F6F80] hover:bg-[#1C1C24] hover:text-red-400 cursor-pointer"
+                      className="p-1.5 text-[#71717A] hover:bg-[#141414] hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

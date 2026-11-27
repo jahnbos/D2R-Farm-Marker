@@ -121,70 +121,70 @@ export default function CharactersPage() {
     <AppShell>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-[#F3F2EF]">Characters</h1>
-          <p className="mt-1 text-sm text-[#8E8E9E]">
-            Manage your D2R characters, builds, and Magic Find %.
-          </p>
+          <h1 className="text-4xl font-semibold tracking-tight text-white">
+            Characters
+          </h1>
         </div>
 
         {/* Create Character Form */}
         <form
           onSubmit={handleCreate}
-          className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4 space-y-3"
+          className="border border-[#262626] bg-[#0B0B0B] p-4 space-y-3"
         >
-          <div className="text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
+          <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#C7B377]">
             Add Character
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               type="text"
               required
-              placeholder="Name (e.g. BlizzSorc)"
+              placeholder="Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+              className="border border-[#262626] bg-[#141414] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
             />
             <select
               required
               value={d2Class}
               onChange={(e) => setD2Class(e.target.value as D2Class)}
-              className={`rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
-                d2Class ? "text-[#F3F2EF]" : "text-[#6F6F80]"
+              className={`border border-[#262626] bg-[#141414] px-3 py-2 text-sm focus:border-[#C7B377] focus:outline-none ${
+                d2Class ? "text-[#F3F2EF]" : "text-[#71717A]"
               }`}
             >
               <option value="" disabled>
                 Select Class
               </option>
               {D2_CLASSES.map((c) => (
-                <option key={c.name} value={c.name} className="text-[#F3F2EF] bg-[#1C1C24]">
+                <option
+                  key={c.name}
+                  value={c.name}
+                  className="bg-[#141414] text-[#F3F2EF]"
+                >
                   {c.name}
                 </option>
               ))}
             </select>
             <input
               type="text"
-              placeholder={`Build (e.g. ${
-                D2_CLASSES.find((c) => c.name === d2Class)?.popularBuilds[0] ??
-                "Blizzard"
-              })`}
+              placeholder="Build"
               value={build}
               onChange={(e) => setBuild(e.target.value)}
-              className="rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+              className="border border-[#262626] bg-[#141414] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
             />
             <div className="flex gap-2">
               <input
                 type="number"
                 min={0}
                 max={2000}
-                placeholder="Magic Find (%)"
+                placeholder="MF(%)"
                 value={mf}
                 onChange={(e) => setMf(e.target.value)}
-                className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+                className="w-full border border-[#262626] bg-[#141414] px-3 py-2 font-mono text-sm tabular-nums text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={saving || !configured}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#C7B377] px-4 py-2 text-sm font-semibold text-[#0B0B0E] hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#C7B377] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-black hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 Add
@@ -199,7 +199,7 @@ export default function CharactersPage() {
             <Loader2 className="h-6 w-6 animate-spin text-[#C7B377]" />
           </div>
         ) : characters.length === 0 ? (
-          <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-8 text-center text-sm text-[#8E8E9E]">
+          <div className="border border-[#262626] bg-[#0B0B0B] p-8 text-center font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
             No characters added yet. Create your first hero above.
           </div>
         ) : (
@@ -209,15 +209,15 @@ export default function CharactersPage() {
               return (
                 <div
                   key={c.id}
-                  className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4 space-y-3"
+                  className="border border-[#262626] bg-[#0B0B0B] p-4 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-base font-semibold text-[#F3F2EF]">
+                      <div className="text-base font-semibold text-white">
                         {c.name}
                       </div>
                       <div
-                        className="text-xs font-medium"
+                        className="font-mono text-xs font-medium uppercase tracking-wider"
                         style={{ color: classColor(c.d2_class) }}
                       >
                         {c.d2_class}
@@ -225,7 +225,7 @@ export default function CharactersPage() {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <span className="rounded-lg bg-[#0B0B0E] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#C7B377]">
+                      <span className="border border-[#262626] bg-black px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#C7B377]">
                         {c.mf}% MF
                       </span>
                       {!isEditing && (
@@ -237,14 +237,14 @@ export default function CharactersPage() {
                               setEditBuild(c.build);
                               setEditMf(c.mf);
                             }}
-                            className="rounded-lg p-1.5 text-[#8E8E9E] hover:bg-[#1C1C24] hover:text-white cursor-pointer"
+                            className="p-1.5 text-[#A1A1AA] hover:bg-[#141414] hover:text-white cursor-pointer"
                           >
                             <Edit2 className="h-4 w-4" />
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDelete(c.id)}
-                            className="rounded-lg p-1.5 text-[#8E8E9E] hover:bg-[#1C1C24] hover:text-red-400 cursor-pointer"
+                            className="p-1.5 text-[#A1A1AA] hover:bg-[#141414] hover:text-red-400 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -260,32 +260,35 @@ export default function CharactersPage() {
                         value={editBuild}
                         onChange={(e) => setEditBuild(e.target.value)}
                         placeholder="Build"
-                        className="flex-1 rounded-lg border border-[#2A2A35] bg-[#1C1C24] px-2.5 py-1.5 text-xs text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                        className="flex-1 border border-[#262626] bg-[#141414] px-2.5 py-1.5 text-xs text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
                       />
                       <input
                         type="number"
                         value={editMf}
                         onChange={(e) => setEditMf(Number(e.target.value) || 0)}
-                        className="w-20 rounded-lg border border-[#2A2A35] bg-[#1C1C24] px-2.5 py-1.5 text-xs tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                        className="w-20 border border-[#262626] bg-[#141414] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => handleSaveEdit(c.id)}
-                        className="rounded-lg bg-[#C7B377] p-1.5 text-[#0B0B0E] cursor-pointer"
+                        className="rounded-[6px] bg-[#C7B377] p-1.5 text-black cursor-pointer"
                       >
                         <Check className="h-4 w-4" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="rounded-lg border border-[#2A2A35] p-1.5 text-[#8E8E9E] cursor-pointer"
+                        className="border border-[#262626] bg-[#141414] p-1.5 text-[#A1A1AA] cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
                   ) : (
-                    <div className="text-xs text-[#8E8E9E]">
-                      Build: <span className="text-[#D4D4D8]">{c.build || "—"}</span>
+                    <div className="font-mono text-xs text-[#A1A1AA]">
+                      BUILD:{" "}
+                      <span className="font-sans text-[#E4E4E7]">
+                        {c.build || "—"}
+                      </span>
                     </div>
                   )}
                 </div>

@@ -105,12 +105,9 @@ export default function StatsPage() {
     <AppShell>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-[#F3F2EF]">
+          <h1 className="text-4xl font-semibold tracking-tight text-white">
             Farming Analytics
           </h1>
-          <p className="mt-1 text-sm text-[#8E8E9E]">
-            Lifetime totals, rune counts, and zone efficiency.
-          </p>
         </div>
 
         {loading ? (
@@ -121,40 +118,40 @@ export default function StatsPage() {
           <>
             {/* KPI Grid */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-                <div className="text-[11px] uppercase tracking-wider text-[#8E8E9E]">
+              <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                   Total Runs
                 </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-[#C7B377]">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#C7B377]">
                   {summary.totalRuns}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-                <div className="text-[11px] uppercase tracking-wider text-[#8E8E9E]">
+              <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                   Time Farmed
                 </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-[#F3F2EF]">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                   {formatDuration(summary.totalDurationMs)}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-                <div className="text-[11px] uppercase tracking-wider text-[#8E8E9E]">
+              <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                   Overall Avg / Run
                 </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-[#F3F2EF]">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                   {summary.avgRunMs > 0 ? formatRunTime(summary.avgRunMs) : "—"}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-                <div className="text-[11px] uppercase tracking-wider text-[#8E8E9E]">
+              <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                   Drops / High Runes
                 </div>
-                <div className="mt-1 text-2xl font-bold tabular-nums text-[#FFA500]">
+                <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#FFA500]">
                   {summary.totalDrops}{" "}
-                  <span className="text-sm font-medium text-[#8E8E9E]">
+                  <span className="text-sm font-medium text-[#A1A1AA]">
                     ({summary.highRunes} HR)
                   </span>
                 </div>
@@ -162,8 +159,8 @@ export default function StatsPage() {
             </div>
 
             {/* High Rune Counter (Pul - Zod) */}
-            <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-              <h2 className="mb-3 text-sm font-semibold text-[#F3F2EF]">
+            <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+              <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]">
                 Rune Tracker (Pul – Zod)
               </h2>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-7">
@@ -172,16 +169,16 @@ export default function StatsPage() {
                   return (
                     <div
                       key={r.name}
-                      className={`rounded-xl border p-2.5 text-center ${
+                      className={`border p-2.5 text-center ${
                         count > 0
-                          ? "border-[#FFA500]/45 bg-[#FFA500]/10"
-                          : "border-[#2A2A35] bg-[#1C1C24]/50 opacity-60"
+                          ? "border-[#FFA500]/50 bg-[#FFA500]/10"
+                          : "border-[#262626] bg-[#141414]/60 opacity-55"
                       }`}
                     >
-                      <div className="text-xs font-semibold text-[#FFA500]">
+                      <div className="font-mono text-xs font-semibold uppercase text-[#FFA500]">
                         {r.name.replace(" Rune", "")}
                       </div>
-                      <div className="mt-0.5 text-lg font-bold tabular-nums text-[#F3F2EF]">
+                      <div className="mt-0.5 font-mono text-lg font-bold tabular-nums text-white">
                         {count}
                       </div>
                     </div>
@@ -191,19 +188,19 @@ export default function StatsPage() {
             </div>
 
             {/* Zone Breakdown */}
-            <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-4">
-              <h2 className="mb-3 text-sm font-semibold text-[#F3F2EF]">
+            <div className="border border-[#262626] bg-[#0B0B0B] p-4">
+              <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#E4E4E7]">
                 Zone Breakdown
               </h2>
               {summary.zoneBreakdown.length === 0 ? (
-                <p className="py-6 text-center text-xs text-[#6F6F80]">
+                <p className="py-6 text-center font-mono text-xs uppercase tracking-wider text-[#71717A]">
                   Complete some runs to see zone statistics.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#2A2A35] text-[11px] uppercase tracking-wider text-[#8E8E9E]">
+                      <tr className="border-b border-[#262626] font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">
                         <th className="pb-2 pr-4">Zone</th>
                         <th className="pb-2 pr-4 text-right">Runs</th>
                         <th className="pb-2 pr-4 text-right">Avg / Run</th>
@@ -211,24 +208,24 @@ export default function StatsPage() {
                         <th className="pb-2 text-right">Drops</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#2A2A35]/60">
+                    <tbody className="divide-y divide-[#262626]/70">
                       {summary.zoneBreakdown.map((z) => {
                         const avg = z.runs > 0 ? z.durationMs / z.runs : 0;
                         return (
                           <tr key={z.zone}>
-                            <td className="py-2.5 pr-4 font-medium text-[#F3F2EF]">
+                            <td className="py-2.5 pr-4 font-medium text-white">
                               {z.zone}
                             </td>
-                            <td className="py-2.5 pr-4 text-right tabular-nums text-[#C7B377]">
+                            <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-[#C7B377]">
                               {z.runs}
                             </td>
-                            <td className="py-2.5 pr-4 text-right tabular-nums text-[#A1A1B3]">
+                            <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-[#A1A1AA]">
                               {avg > 0 ? formatRunTime(avg) : "—"}
                             </td>
-                            <td className="py-2.5 pr-4 text-right tabular-nums text-[#A1A1B3]">
+                            <td className="py-2.5 pr-4 text-right font-mono tabular-nums text-[#A1A1AA]">
                               {formatDuration(z.durationMs)}
                             </td>
-                            <td className="py-2.5 text-right tabular-nums text-[#FFA500]">
+                            <td className="py-2.5 text-right font-mono tabular-nums text-[#FFA500]">
                               {z.drops}
                             </td>
                           </tr>

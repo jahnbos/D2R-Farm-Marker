@@ -121,19 +121,16 @@ export default function HistoryPage() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold text-[#F3F2EF]">
+            <h1 className="text-4xl font-semibold tracking-tight text-white">
               Session History
             </h1>
-            <p className="mt-1 text-sm text-[#8E8E9E]">
-              Review past farming sessions, run averages, and drops.
-            </p>
           </div>
           <input
             type="text"
             placeholder="Filter by zone or character..."
             value={zoneFilter}
             onChange={(e) => setZoneFilter(e.target.value)}
-            className="w-full sm:w-64 rounded-xl border border-[#2A2A35] bg-[#14141A] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+            className="w-full sm:w-64 border border-[#262626] bg-[#0B0B0B] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
           />
         </div>
 
@@ -142,7 +139,7 @@ export default function HistoryPage() {
             <Loader2 className="h-6 w-6 animate-spin text-[#C7B377]" />
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-2xl border border-[#2A2A35] bg-[#14141A] p-8 text-center text-sm text-[#8E8E9E]">
+          <div className="border border-[#262626] bg-[#0B0B0B] p-8 text-center font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
             No farming sessions found yet.
           </div>
         ) : (
@@ -156,71 +153,71 @@ export default function HistoryPage() {
               return (
                 <div
                   key={s.id}
-                  className="rounded-2xl border border-[#2A2A35] bg-[#14141A] overflow-hidden"
+                  className="border border-[#262626] bg-[#0B0B0B] overflow-hidden"
                 >
                   <div
                     onClick={() => toggleExpand(s.id)}
-                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 hover:bg-[#1C1C24]/50 cursor-pointer"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 hover:bg-[#141414]/80 cursor-pointer"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#F3F2EF]">
+                        <span className="font-semibold text-white">
                           {s.zone}
                         </span>
                         {s.is_terror_zone && (
-                          <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
+                          <span className="inline-flex items-center gap-1 bg-purple-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-purple-300">
                             <Flame className="h-3 w-3" /> TZ
                           </span>
                         )}
-                        <span className="rounded bg-[#0B0B0E] px-1.5 py-0.5 text-[11px] tabular-nums text-[#C7B377]">
+                        <span className="border border-[#262626] bg-black px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[#C7B377]">
                           P{s.player_count}
                         </span>
                         {s.status === "active" && (
-                          <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          <span className="bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-emerald-300">
                             ACTIVE
                           </span>
                         )}
                       </div>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E8E9E]">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A1A1AA]">
                         <span>
                           {s.character_name} ({s.character_class}) • {s.mf}% MF
                         </span>
-                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap text-[#71717A]">
                           <Clock className="h-3 w-3 shrink-0" />
                           {formatDateTime(s.started_at)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t border-[#2A2A35]/60 pt-2.5 sm:border-t-0 sm:pt-0 shrink-0">
+                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t border-[#262626] pt-2.5 sm:border-t-0 sm:pt-0 shrink-0">
                       <div className="text-left sm:text-right">
-                        <div className="text-sm font-bold tabular-nums text-[#C7B377]">
-                          {s.run_count} runs
+                        <div className="font-mono text-sm font-bold tabular-nums text-[#C7B377]">
+                          {s.run_count} RUNS
                         </div>
-                        <div className="text-[11px] tabular-nums text-[#8E8E9E]">
+                        <div className="font-mono text-[11px] tabular-nums text-[#A1A1AA]">
                           {formatDuration(Number(s.total_duration_ms))}
                           {avgMs > 0 ? ` (${formatRunTime(avgMs)}/run)` : ""}
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <div className="rounded-lg bg-[#1C1C24] px-2.5 py-1 text-xs font-medium tabular-nums text-[#FFA500] whitespace-nowrap">
-                          {drops.length} drops
+                        <div className="border border-[#262626] bg-[#141414] px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[#FFA500] whitespace-nowrap">
+                          {drops.length} DROPS
                         </div>
 
                         {expanded ? (
-                          <ChevronUp className="h-4 w-4 text-[#8E8E9E]" />
+                          <ChevronUp className="h-4 w-4 text-[#A1A1AA]" />
                         ) : (
-                          <ChevronDown className="h-4 w-4 text-[#8E8E9E]" />
+                          <ChevronDown className="h-4 w-4 text-[#A1A1AA]" />
                         )}
                       </div>
                     </div>
                   </div>
 
                   {expanded && (
-                    <div className="border-t border-[#2A2A35] bg-[#0B0B0E]/40 p-4 space-y-3">
+                    <div className="border-t border-[#262626] bg-black p-4 space-y-3">
                       {drops.length === 0 ? (
-                        <p className="text-xs text-[#6F6F80]">
+                        <p className="font-mono text-xs uppercase tracking-wider text-[#71717A]">
                           No drops logged in this session.
                         </p>
                       ) : (
@@ -233,7 +230,7 @@ export default function HistoryPage() {
                             return (
                               <div
                                 key={d.id}
-                                className="flex items-center justify-between gap-3 rounded-xl border border-[#2A2A35] bg-[#14141A] p-2.5"
+                                className="flex items-center justify-between gap-3 border border-[#262626] bg-[#0B0B0B] p-2.5"
                               >
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2">
@@ -244,16 +241,16 @@ export default function HistoryPage() {
                                       {d.item_name}
                                     </span>
                                     {d.is_ethereal && (
-                                      <span className="text-[10px] text-[#8AB4F8]">
+                                      <span className="font-mono text-[10px] uppercase text-[#8AB4F8]">
                                         Eth
                                       </span>
                                     )}
-                                    <span className="text-[11px] tabular-nums text-[#6F6F80]">
+                                    <span className="font-mono text-[11px] tabular-nums text-[#71717A]">
                                       Run #{d.run_number}
                                     </span>
                                   </div>
                                   {d.note && (
-                                    <p className="text-xs text-[#A1A1B3]">
+                                    <p className="text-xs text-[#A1A1AA]">
                                       {d.note}
                                     </p>
                                   )}
@@ -267,7 +264,7 @@ export default function HistoryPage() {
                                         title: d.item_name,
                                       })
                                     }
-                                    className="h-10 w-10 overflow-hidden rounded-lg border border-[#2A2A35] cursor-pointer"
+                                    className="h-10 w-10 overflow-hidden border border-[#262626] cursor-pointer"
                                   >
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
@@ -287,7 +284,7 @@ export default function HistoryPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteSession(s)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs text-red-300 hover:bg-red-500/20 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 border border-red-500/35 bg-red-500/10 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-red-300 hover:bg-red-500/20 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete Session

@@ -27,16 +27,16 @@ export function ImageLightbox({ src, title, onClose }: ImageLightboxProps) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-xl border border-[#2A2A35] bg-[#14141A]"
+        className="relative max-h-[90vh] max-w-4xl overflow-hidden border border-[#262626] bg-[#0B0B0B]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#2A2A35] px-4 py-2.5">
-          <span className="truncate text-sm font-medium text-[#C7B377]">
+        <div className="flex items-center justify-between border-b border-[#262626] px-4 py-2.5">
+          <span className="truncate font-mono text-xs font-medium uppercase tracking-wider text-[#C7B377]">
             {title || "Item Screenshot"}
           </span>
           <button
             onClick={onClose}
-            className="rounded-lg p-1 text-[#A1A1B3] hover:bg-[#1C1C24] hover:text-white cursor-pointer"
+            className="p-1 text-[#A1A1AA] hover:bg-[#141414] hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>

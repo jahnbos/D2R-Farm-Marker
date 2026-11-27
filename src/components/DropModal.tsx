@@ -153,15 +153,17 @@ export function DropModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[#2A2A35] bg-[#14141A] p-5 shadow-2xl"
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto border border-[#262626] bg-[#0B0B0B] p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-[#C7B377]">Log Item Drop</h2>
+          <h2 className="font-mono text-sm font-semibold uppercase tracking-wider text-[#C7B377]">
+            Log Item Drop
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#A1A1B3] hover:bg-[#1C1C24] hover:text-white cursor-pointer"
+            className="p-1.5 text-[#A1A1AA] hover:bg-[#141414] hover:text-white cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -169,7 +171,7 @@ export function DropModal({
 
         {/* Quick-Tap High Runes & Keys */}
         <div className="mb-4 space-y-2">
-          <div className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E9E]">
+          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
             Quick Tap Runes & Keys
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -178,7 +180,7 @@ export function DropModal({
                 key={rune.name}
                 type="button"
                 onClick={() => selectPreset(rune)}
-                className="rounded-md border border-[#FFA500]/35 bg-[#FFA500]/10 px-2 py-1 text-xs font-medium text-[#FFA500] hover:bg-[#FFA500]/20 cursor-pointer"
+                className="border border-[#FFA500]/40 bg-[#FFA500]/10 px-2 py-1 font-mono text-xs font-medium uppercase text-[#FFA500] hover:bg-[#FFA500]/20 cursor-pointer"
               >
                 {rune.name.replace(" Rune", "")}
               </button>
@@ -188,7 +190,7 @@ export function DropModal({
                 key={keyItem.name}
                 type="button"
                 onClick={() => selectPreset(keyItem)}
-                className="rounded-md border border-[#F472B6]/35 bg-[#F472B6]/10 px-2 py-1 text-xs font-medium text-[#F472B6] hover:bg-[#F472B6]/20 cursor-pointer"
+                className="border border-[#F472B6]/40 bg-[#F472B6]/10 px-2 py-1 font-mono text-xs font-medium uppercase text-[#F472B6] hover:bg-[#F472B6]/20 cursor-pointer"
               >
                 {keyItem.name.replace("Key of ", "Key: ")}
               </button>
@@ -197,7 +199,7 @@ export function DropModal({
         </div>
 
         {error && (
-          <div className="mb-3 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
+          <div className="mb-3 border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300">
             {error}
           </div>
         )}
@@ -205,11 +207,11 @@ export function DropModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Item Name + Autocomplete */}
           <div className="relative">
-            <label className="mb-1.5 block text-xs font-medium text-[#A1A1B3]">
+            <label className="mb-1.5 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
               Item Name
             </label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6F6F80]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
               <input
                 type="text"
                 autoFocus
@@ -220,12 +222,12 @@ export function DropModal({
                 }}
                 onFocus={() => setShowSuggestions(true)}
                 placeholder="Search e.g. Shako, Ber, Griffs, Monarch..."
-                className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] py-2.5 pl-9 pr-3 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+                className="w-full border border-[#262626] bg-[#141414] py-2.5 pl-9 pr-3 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
               />
             </div>
 
             {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 z-20 mt-1 max-h-52 overflow-y-auto rounded-xl border border-[#2A2A35] bg-[#1C1C24] shadow-xl">
+              <div className="absolute left-0 right-0 z-20 mt-1 max-h-52 overflow-y-auto border border-[#262626] bg-[#141414] shadow-xl">
                 {suggestions.map((item) => {
                   const meta = CATEGORY_META[item.category];
                   return (
@@ -233,12 +235,12 @@ export function DropModal({
                       key={`${item.category}-${item.name}`}
                       type="button"
                       onClick={() => selectPreset(item)}
-                      className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#262632] cursor-pointer"
+                      className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#1F1F1F] cursor-pointer"
                     >
                       <span style={{ color: meta.color }} className="font-medium">
                         {item.name}
                       </span>
-                      <span className="text-[11px] text-[#8E8E9E]">
+                      <span className="font-mono text-[11px] uppercase text-[#A1A1AA]">
                         {meta.shortLabel}
                       </span>
                     </button>
@@ -250,7 +252,7 @@ export function DropModal({
 
           {/* Category Pills */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#A1A1B3]">
+            <label className="mb-1.5 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
               Category
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -263,11 +265,11 @@ export function DropModal({
                     type="button"
                     onClick={() => setCategory(cat)}
                     style={{
-                      color: active ? meta.color : "#A1A1B3",
-                      backgroundColor: active ? meta.bg : "#1C1C24",
-                      borderColor: active ? meta.border : "#2A2A35",
+                      color: active ? meta.color : "#A1A1AA",
+                      backgroundColor: active ? meta.bg : "#141414",
+                      borderColor: active ? meta.border : "#262626",
                     }}
-                    className="rounded-lg border px-2.5 py-1 text-xs font-medium transition cursor-pointer"
+                    className="border px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-tight cursor-pointer"
                   >
                     {meta.shortLabel}
                   </button>
@@ -279,7 +281,7 @@ export function DropModal({
           {/* Run # & Ethereal */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-[#A1A1B3]">
+              <label className="mb-1.5 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
                 Run #
               </label>
               <input
@@ -287,7 +289,7 @@ export function DropModal({
                 min={1}
                 value={runNumber}
                 onChange={(e) => setRunNumber(Number(e.target.value) || 1)}
-                className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
+                className="w-full border border-[#262626] bg-[#141414] px-3 py-2 font-mono text-sm tabular-nums text-[#F3F2EF] focus:border-[#C7B377] focus:outline-none"
               />
             </div>
 
@@ -295,10 +297,10 @@ export function DropModal({
               <button
                 type="button"
                 onClick={() => setIsEthereal((prev) => !prev)}
-                className={`w-full rounded-xl border px-3 py-2 text-sm font-medium transition cursor-pointer ${
+                className={`w-full border px-3 py-2 font-mono text-xs font-medium uppercase tracking-wider cursor-pointer ${
                   isEthereal
                     ? "border-[#8AB4F8]/60 bg-[#8AB4F8]/15 text-[#8AB4F8]"
-                    : "border-[#2A2A35] bg-[#1C1C24] text-[#A1A1B3]"
+                    : "border-[#262626] bg-[#141414] text-[#A1A1AA]"
                 }`}
               >
                 {isEthereal ? "✓ Ethereal" : "Ethereal?"}
@@ -308,7 +310,7 @@ export function DropModal({
 
           {/* Note / Roll */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#A1A1B3]">
+            <label className="mb-1.5 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
               Roll / Note (optional)
             </label>
             <input
@@ -316,16 +318,16 @@ export function DropModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. -19/+14, 4os, 141 def, 7mf/11cr"
-              className="w-full rounded-xl border border-[#2A2A35] bg-[#1C1C24] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#6F6F80] focus:border-[#C7B377] focus:outline-none"
+              className="w-full border border-[#262626] bg-[#141414] px-3 py-2 text-sm text-[#F3F2EF] placeholder-[#71717A] focus:border-[#C7B377] focus:outline-none"
             />
           </div>
 
           {/* Screenshot Upload */}
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[#A1A1B3]">
+            <label className="mb-1.5 block font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA]">
               Screenshot (optional)
             </label>
-            <label className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#2A2A35] bg-[#1C1C24]/60 px-4 py-3 text-xs text-[#A1A1B3] hover:border-[#C7B377]/50 hover:text-[#F3F2EF] cursor-pointer">
+            <label className="flex items-center justify-center gap-2 border border-dashed border-[#262626] bg-[#141414]/60 px-4 py-3 font-mono text-xs text-[#A1A1AA] hover:border-[#C7B377]/60 hover:text-white cursor-pointer">
               <Camera className="h-4 w-4 text-[#C7B377]" />
               <span>{file ? file.name : "Upload or take item screenshot"}</span>
               <input
@@ -336,7 +338,7 @@ export function DropModal({
               />
             </label>
             {previewUrl && (
-              <div className="mt-2 overflow-hidden rounded-xl border border-[#2A2A35] bg-black">
+              <div className="mt-2 overflow-hidden border border-[#262626] bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={previewUrl}
@@ -351,14 +353,14 @@ export function DropModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-xl border border-[#2A2A35] bg-[#1C1C24] py-2.5 text-sm font-medium text-[#A1A1B3] hover:text-white cursor-pointer"
+              className="flex-1 border border-[#262626] bg-[#141414] py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-[#A1A1AA] hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#C7B377] py-2.5 text-sm font-semibold text-[#0B0B0E] hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-[6px] bg-[#C7B377] py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-black hover:bg-[#d5c38b] disabled:opacity-50 cursor-pointer"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {saving ? "Saving..." : "Save Drop"}
