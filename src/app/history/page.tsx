@@ -160,7 +160,7 @@ export default function HistoryPage() {
                 >
                   <div
                     onClick={() => toggleExpand(s.id)}
-                    className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-[#1C1C24]/50 cursor-pointer"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 hover:bg-[#1C1C24]/50 cursor-pointer"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -181,19 +181,19 @@ export default function HistoryPage() {
                           </span>
                         )}
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E8E9E]">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8E8E9E]">
                         <span>
                           {s.character_name} ({s.character_class}) • {s.mf}% MF
                         </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                          <Clock className="h-3 w-3 shrink-0" />
                           {formatDateTime(s.started_at)}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <div className="text-right">
+                    <div className="flex items-center justify-between sm:justify-end gap-4 border-t border-[#2A2A35]/60 pt-2.5 sm:border-t-0 sm:pt-0 shrink-0">
+                      <div className="text-left sm:text-right">
                         <div className="text-sm font-bold tabular-nums text-[#C7B377]">
                           {s.run_count} runs
                         </div>
@@ -203,15 +203,17 @@ export default function HistoryPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-lg bg-[#1C1C24] px-2.5 py-1 text-xs font-medium tabular-nums text-[#FFA500]">
-                        {drops.length} drops
-                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="rounded-lg bg-[#1C1C24] px-2.5 py-1 text-xs font-medium tabular-nums text-[#FFA500] whitespace-nowrap">
+                          {drops.length} drops
+                        </div>
 
-                      {expanded ? (
-                        <ChevronUp className="h-4 w-4 text-[#8E8E9E]" />
-                      ) : (
-                        <ChevronDown className="h-4 w-4 text-[#8E8E9E]" />
-                      )}
+                        {expanded ? (
+                          <ChevronUp className="h-4 w-4 text-[#8E8E9E]" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-[#8E8E9E]" />
+                        )}
+                      </div>
                     </div>
                   </div>
 
